@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>삶잇다협동조합 문의·주문 시트 테스트</title>
+    <style>
+      :root {
+        --bg: #f4f0e7;
+        --card: #fffdf7;
+        --ink: #172d24;
+        --muted: #667066;
+        --green: #172d24;
+        --gold: #c9a45a;
+        --line: rgba(23, 45, 36, 0.16);
+        --shadow: 0 18px 44px rgba(17, 23, 20, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+        line-height: 1.7;
+        word-break: keep-all;
+      }
+
+      main {
+        width: min(100%, 980px);
+        margin: 0 auto;
+        padding: 34px 18px 56px;
+      }
+
+      .hero,
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--card);
+        box-shadow: var(--shadow);
+      }
+
+      .hero {
+        padding: 30px;
+        background: linear-gradient(135deg, #172d24, #24483a);
+        color: #fffdf7;
+      }
+
+      .label {
+        margin: 0 0 8px;
+        color: var(--gold);
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        margin-bottom: 12px;
+        font-size: 34px;
+        line-height: 1.25;
+      }
+
+      h2 {
+        margin-bottom: 12px;
+        font-size: 26px;
+        line-height: 1.3;
+      }
+
+      h3 {
+        margin-bottom: 8px;
+        font-size: 20px;
+      }
+
+      .hero p:not(.label) {
+        max-width: 760px;
+        margin-bottom: 0;
+        color: rgba(255, 253, 247, 0.82);
+      }
+
+      .grid {
+        display: grid;
+        gap: 16px;
+        margin-top: 18px;
+      }
+
+      .card {
+        padding: 24px;
+      }
+
+      ol,
+      ul {
+        margin: 0;
+        padding-left: 22px;
+      }
+
+      li + li {
+        margin-top: 8px;
+      }
+
+      .notice {
+        padding: 14px 16px;
+        border-left: 4px solid var(--gold);
+        border-radius: 6px;
+        background: #f2eee5;
+        color: var(--ink);
+        font-weight: 800;
+      }
+
+      form {
+        display: grid;
+        gap: 14px;
+      }
+
+      .form-grid {
+        display: grid;
+        gap: 14px;
+      }
+
+      label {
+        display: grid;
+        gap: 6px;
+        color: var(--ink);
+        font-weight: 900;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 13px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        background: #fff;
+        color: var(--ink);
+        font: inherit;
+        font-size: 16px;
+      }
+
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      button {
+        min-height: 52px;
+        padding: 12px 18px;
+        border: 0;
+        border-radius: 7px;
+        background: var(--green);
+        color: #fffdf7;
+        font: inherit;
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      button:disabled {
+        cursor: wait;
+        opacity: 0.7;
+      }
+
+      .status {
+        min-height: 28px;
+        margin: 0;
+        color: var(--muted);
+        font-weight: 900;
+      }
+
+      .status.success {
+        color: #1d6b3a;
+      }
+
+      .status.error {
+        color: #9b2f1f;
+      }
+
+      code {
+        padding: 2px 5px;
+        border-radius: 5px;
+        background: #efe7d7;
+        color: var(--ink);
+      }
+
+      .small {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      @media (min-width: 760px) {
+        .grid.two {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .form-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .wide {
+          grid-column: 1 / -1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <p class="label">삶잇다협동조합 내부 점검용</p>
+        <h1>문의·주문 내역이 Google Sheets에 들어가는지 테스트</h1>
+        <p>이 파일은 홈페이지 신청 폼이 실제로 저장되는지 확인하기 위한 점검 도구임. 테스트 전송 후 연결된 Google 스프레드시트에서 새 행이 생겼는지 확인하면 됨.</p>
+      </section>
+
+      <section class="grid two">
+        <article class="card">
+          <p class="label">1단계</p>
+          <h2>테스트 순서</h2>
+          <ol>
+            <li>아래 테스트 폼에 임시 내용을 입력함.</li>
+            <li><strong>테스트 문의 보내기</strong> 버튼을 누름.</li>
+            <li>Google 스프레드시트를 열어 새 행이 추가됐는지 확인함.</li>
+            <li>새 행이 보이면 홈페이지 문의/주문 접수 연결이 정상임.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <p class="label">2단계</p>
+          <h2>시트에서 확인할 항목</h2>
+          <ul>
+            <li>이름: <code>테스트 신청자</code></li>
+            <li>문의 분야: <code>아하소풍 엔딩노트 구매</code></li>
+            <li>희망 수량/과정: <code>테스트 1권</code></li>
+            <li>지역/기관명: <code>테스트 기관</code></li>
+            <li>문의 내용에 <code>시트 연결 테스트</code> 문구가 있는지 확인함.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="card" style="margin-top: 16px;">
+        <p class="label">3단계</p>
+        <h2>테스트 문의 보내기</h2>
+        <p class="notice">주의: 이 테스트는 실제 Google Sheets 연결 주소로 전송됨. 시트에 테스트 행이 남으면 나중에 삭제하면 됨.</p>
+
+        <form id="test-form">
+          <div class="form-grid">
+            <label>
+              이름
+              <input name="name" value="테스트 신청자" required>
+            </label>
+
+            <label>
+              연락처
+              <input name="phone" value="010-0000-0000" required>
+            </label>
+
+            <label>
+              문의 분야
+              <select name="category">
+                <option>WLC 자격과정 신청</option>
+                <option selected>아하소풍 엔딩노트 구매</option>
+                <option>기관 맞춤형 교육 상담</option>
+              </select>
+            </label>
+
+            <label>
+              희망 수량/과정
+              <input name="quantity" value="테스트 1권">
+            </label>
+
+            <label>
+              연락 가능 시간
+              <select name="availableTime">
+                <option selected>언제든 가능</option>
+                <option>오전 9시~12시</option>
+                <option>오후 1시~5시</option>
+              </select>
+            </label>
+
+            <label>
+              지역/기관명
+              <input name="region" value="테스트 기관">
+            </label>
+
+            <label class="wide">
+              문의 내용
+              <textarea name="message" required>시트 연결 테스트입니다. 이 행이 Google Sheets에 보이면 문의/주문 접수 연결이 정상입니다.</textarea>
+            </label>
+          </div>
+
+          <button id="submit-button" type="submit">테스트 문의 보내기</button>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="card" style="margin-top: 16px;">
+        <p class="label">문제가 생기면</p>
+        <h2>확인할 것</h2>
+        <ol>
+          <li>버튼을 눌렀는데 시트에 안 보이면, Google Apps Script가 어느 스프레드시트에 연결되어 있는지 확인함.</li>
+          <li>시트 열 제목에 <code>quantity</code>, <code>region</code> 같은 새 항목이 없으면 Apps Script 저장 코드 수정이 필요할 수 있음.</li>
+          <li>브라우저에서 전송 성공 문구가 떠도 <code>no-cors</code> 방식이라 실제 저장 여부는 반드시 시트에서 확인해야 함.</li>
+        </ol>
+        <p class="small">이 테스트 파일은 내부 확인용임. 홈페이지 방문자에게 공개할 필요는 없음.</p>
+      </section>
+    </main>
+
+    <script>
+      const googleSheetsWebAppUrl = "https://script.google.com/macros/s/AKfycbx0gsWtL7fu00S4x-GfCJS9SkOv_94erLYt_6_fNqjgUfYekkfqMZxS6-ksRw7Ktlc_fA/exec";
+      const form = document.querySelector("#test-form");
+      const status = document.querySelector("#status");
+      const button = document.querySelector("#submit-button");
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        button.disabled = true;
+        button.textContent = "전송 중...";
+        status.className = "status";
+        status.textContent = "테스트 문의를 보내는 중임. 잠시만 기다려 주세요.";
+
+        const formData = new FormData(form);
+        const inquiry = {
+          name: formData.get("name").trim(),
+          phone: formData.get("phone").trim(),
+          category: formData.get("category"),
+          quantity: formData.get("quantity").trim(),
+          availableTime: formData.get("availableTime"),
+          region: formData.get("region").trim(),
+          message: formData.get("message").trim(),
+          privacyAgree: "테스트 동의",
+          submittedAt: new Date().toISOString(),
+          source: "문의주문_시트테스트_20260707.html"
+        };
+
+        try {
+          await fetch(googleSheetsWebAppUrl, {
+            method: "POST",
+            mode: "no-cors",
+            body: JSON.stringify(inquiry)
+          });
+
+          status.className = "status success";
+          status.textContent = "전송 완료. 이제 Google 스프레드시트에서 새 테스트 행이 생겼는지 확인하면 됨.";
+        } catch (error) {
+          status.className = "status error";
+          status.textContent = "전송 중 문제가 생김. 인터넷 연결 또는 Google Apps Script 주소를 확인해야 함.";
+        } finally {
+          button.disabled = false;
+          button.textContent = "테스트 문의 보내기";
+        }
+      });
+    </script>
+  </body>
+</html>
