@@ -253,7 +253,7 @@ const wait=()=>problem?`<h2>${esc(problem)}</h2><p style="margin-top:16px"><butt
 function attend(){
   const w=next(),t=today(),isDay=t===W[w].d,over=t>W[w].d;
   let b;
-  if(!API)b='<h2>출석 창은 곧 열립니다</h2><p>개강 전에 안내해 드리겠습니다.</p>';
+  if(!API)b='<h2>출석 창은 준비 중입니다</h2><p>아직 누르실 것이 없습니다. 개강 전에 출석 링크를 보내 드리겠습니다.</p>';
   else if(!code)b='<h2>받으신 출석 링크로 들어와 주세요</h2><p>수강생 대화방에 있는 링크를 누르면 내 이름이 보입니다. 어려우면 스탭에게 말씀해 주세요.</p>';
   else if(!ready)b=wait();
   else if(!who||!people[who]||people[who].active===false){who=null;const l=active();
@@ -277,7 +277,7 @@ function extras(){
   $('book').innerHTML=`<table><tr><th>이름</th>${W.map((_,i)=>`<th>${i+1}회</th>`).join('')}<th>과제</th></tr>${active().map(([id,p])=>`<tr><th>${esc(p.name)}</th>${W.map((_,i)=>{const s=mark(i,id).status;return `<td class="${LABEL[s]?s:''}">${SIGN[s]||'·'}</td>`}).join('')}<td>${W.filter((_,i)=>i&&mark(i,id).homework).length}/11</td></tr>`).join('')}</table>`}
 function draw(){
   const f=document.activeElement,k=f?.dataset?.a&&[f.dataset.a,f.dataset.v,f.dataset.id].join('|'),sx=document.querySelector('.weeks')?.scrollLeft,r=route(),m=r.match(/^week-(\d+)$/),wi=m&&m[1]>=1&&m[1]<=12?m[1]-1:null,L=learn();
-  $('nav').innerHTML=[[`week-${Math.max(1,L+1)}`,'이번 주'],['songs','노래'],['schedule','일정'],['my','내 문장'],['guide','안내'],['attendance','출석']].map(([h,t])=>`<a href="#${h}" ${h===r?'aria-current="page"':''}>${t}</a>`).join('');
+  $('nav').innerHTML=[[`week-${Math.max(1,L+1)}`,'이번 주'],['songs','노래'],['schedule','일정'],['my','내 문장'],['guide','안내'],...(API?[['attendance','출석']]:[])].map(([h,t])=>`<a href="#${h}" ${h===r?'aria-current="page"':''}>${t}</a>`).join('');
   $('view').innerHTML=wi!==null?weekView(wi):({songs,guide,my,attendance:attend,staff,schedule:()=>`<section class="wk"><div class="wrap"><h1>매주 월요일, 12번 만납니다</h1></div></section><section class="band"><div class="wrap">${path()}</div></section>`}[r]||home)();
   $('manage').hidden=r!=='staff'||!ready||!token;if(r==='staff'&&ready&&token)extras();
   if(sx!==undefined&&document.querySelector('.weeks'))document.querySelector('.weeks').scrollLeft=sx;
