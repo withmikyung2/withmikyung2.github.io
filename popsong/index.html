@@ -95,7 +95,7 @@ footer{background:var(--deep);color:#dfe7dd;font-size:.9rem}footer .wrap{padding
 @media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:0;min-height:0}.hero .txt{padding-block:30px 6px}.hero svg{width:100%;max-width:480px;margin:-6px auto -34%}.duty,.line{grid-template-columns:minmax(0,1fr)}.band{padding-block:34px}}
 @media(max-width:600px){nav{order:3;width:100%;justify-content:space-between;gap:0 10px}.row{grid-template-columns:minmax(0,1fr) auto}.seg{grid-column:1/-1;grid-row:2}.song{grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:start}.lv,.big,.ticks{gap:8px}.lv button{font-size:.92rem}.acts>*{flex:1 1 100%}.big button{font-size:1.15rem}}
 </style></head><body>
-<div id="trial" hidden><div class="wrap">연습 중입니다. 오늘을 <b id="testday"></b>로 보고 있습니다.</div></div>
+<div id="trial" hidden><div class="wrap"><span>연습 중입니다. 오늘을 <b id="testday"></b>로 보고 있습니다.</span></div></div>
 <header class="top"><div class="wrap"><a class="brand" href="#home"><i></i>기억의 팝송</a><nav id="nav" aria-label="주요 메뉴"></nav><button id="size" aria-pressed="false">글씨 크게</button></div></header>
 <main id="view"></main>
 <section id="manage" class="wrap" hidden><h2>수업 정보</h2><form id="info"><label class="f">수업 시간<input id="time" maxlength="40" autocomplete="off" placeholder="예: 오전 10시~11시 30분"></label><label class="f">수업 장소<input id="place" maxlength="60" autocomplete="off" placeholder="예: 2층 강의실"></label><label class="f">연습 날짜<select id="day"></select></label><button class="main">저장</button></form><p class="note">연습 날짜를 고르면 모든 사람에게 그날 화면이 보입니다. 연습이 끝나면 ‘실제 오늘’로 돌려놓으세요.</p>
